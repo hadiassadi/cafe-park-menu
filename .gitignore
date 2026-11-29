@@ -17,3 +17,7 @@ tsconfig.tsbuildinfo
 
 *.bak
 *.bak.md
+
+dump-*.txt
+/cafe-park-patch-*.zip
+*.bak

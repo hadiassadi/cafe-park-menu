@@ -1,9 +1,50 @@
-# Cafe Park Menu - Step 3 Fixed
+# کافه پارک — منوی دیجیتال، POS و باشگاه مشتریان
 
-1. Rename `.env.local.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-2. Run `npm install`.
-3. In Supabase SQL Editor, paste and run `schema.sql`.
-4. Run `npm run dev` and open http://localhost:3000.
-5. Create an admin user in Supabase Authentication, then use `/admin/login`.
+سیستم کامل فروشگاه کافه: منوی دیجیتال مشتری (PWA نصب‌شدنی)، ثبت سفارش حضوری (POS)، مدیریت شیفت و خزانه، حسابداری دفترکل، باشگاه مشتریان (گرید / اشتراک / کوپن)، کیف پول و پنل مدیریت نقش‌آگاه.
 
-Do not put the service role key in `.env.local`.
+## پشتهٔ فناوری
+
+- **Next.js 16 (App Router) + React 19 + TypeScript** — استایل با CSS ماژولار (بدون Tailwind)
+- **Supabase** (Postgres + Auth + Storage) — کوئری‌های سمت سرور با service key داخل route handlerها
+- **PWA + Web Push (VAPID)** — نوتیف سفارش جدید و نصب روی موبایل
+- **زرین‌پال** (پرداخت آنلاین) و **کاوه‌نگار** (پیامک + OTP ورود کارکنان)
+- خروجی **Excel/CSV**، تقویم جلالی، تست با **Vitest**
+
+## ساختار پوشه‌ها
+
+| مسیر | محتوا |
+|---|---|
+| `app/` | صفحه‌ها و API — منوی مشتری `/`، سبد و پرداخت `/cart`→`/checkout`، پنل ادمین `/admin`، POS `/admin/orders/new`، شیفت کارمند `/shift`، سفارش‌های من `/my-orders` |
+| `lib/` | منطق مشترک: کیف پول، باشگاه، سفارش‌ها، پرداخت، حسابداری، نقش‌ها (`lib/admin/roles.ts`) |
+| `sql/` | اسکریپت‌های SQL پچ‌ها — **قبل از دیپلوی پچ‌های دارای SQL، اول در Supabase اجرا شوند** |
+| `tests/` | تست‌های واحد Vitest |
+| `scripts/` | ابزارهای عملیاتی (پشتیبان‌گیری، آیکون‌ها) — خارج از lint |
+
+## نقش‌ها و دسترسی
+
+مالک / مدیر / صندوق‌دار / کارمند + نقش‌های سفارشی با تیک ماژول‌ها (صفحهٔ «کاربران و دسترسی»). منوی پنل **fail-closed** است: تا پاسخ whoami نرسیده هیچ آیتمی رندر نمی‌شود. داشبورد هر کاربر قابل شخصی‌سازی است (تیک، ترتیب، درگ‌واندراپ، قفل چیدمان — جدول `dashboard_prefs`).
+
+## نسخهٔ build و چک دیپلوی
+
+`lib/version.ts` → `APP_BUILD` — پس از هر دیپلوی `/api/admin/whoami` باید همان مقدار را برگرداند. این چک، راه تشخیص «آیا همین کد واقعاً دیپلوی شده؟» است.
+
+## گردش کار پچ
+
+1. زیپ پچ را در ریشهٔ پروژه باز کنید: `Expand-Archive cafe-park-patch-NN.zip -DestinationPath . -Force`
+2. اگر پچ فایل SQL دارد، اول آن را در Supabase اجرا کنید
+3. کامیت و پوش: `git add -A && git commit -m "patch NN: ..." && git push origin main`
+4. پس از دیپلوی خودکار، `/api/admin/whoami` → چک مقدار `build`
+5. تست پچ طبق چک‌لیست پیام مربوطه
+
+## توسعه
+
+```bash
+npm run dev     # سرور توسعه
+npm run build   # بیلد تولید
+npm test        # تست‌های واحد
+npm run lint    # ESLint 9 — flat config در eslint.config.mjs
+```
+
+## تاریخچهٔ تغییرات
+
+خلاصهٔ پچ‌ها در [CHANGELOG.md](./CHANGELOG.md) (پچ ۲۴ تا ۷۷)؛ جزئیات کامل در `git log`.
