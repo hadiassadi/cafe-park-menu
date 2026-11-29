@@ -1,26 +1,18 @@
-// 🎯 پچ ۷۷ — مهاجرت به ESLint 9 (flat config)
-// از Next.js 15 به بعد، eslint-config-next با FlatCompat بارگذاری می‌شود.
-// اگر نسخهٔ eslint-config-next شما extend «next/typescript» را نشناخت،
-// همان رشته را از آرایه حذف کنید و دوباره npm run lint بگیرید.
-import { dirname } from 'path'
-import { fileURLToPath } from 'url'
-import { FlatCompat } from '@eslint/eslintrc'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-
-const compat = new FlatCompat({ baseDirectory: __dirname })
+// 🎯 پچ ۷۸ — کانفیگ ESLint برای eslint-config-next@16
+// از Next.js 16 به بعد، eslint-config-next خروجی flat config بومی دارد
+// (آرایه) و باید مستقیم import شود. FlatCompat برای این نسخه منسوخ است —
+// تلاش برای تبدیل خروجی جدید به فرمت legacy باعث خطای
+// «Converting circular structure to JSON» می‌شد (فاز ۲ پچ ۷۸).
+// هر دو پکیج، ignores سراسری خودشان را دارند (.next / out / build /
+// next-env.d.ts)؛ ignores اضافهٔ پروژه در آخرین آیتم آمده است.
+import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTs from 'eslint-config-next/typescript'
 
 const eslintConfig = [
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+  ...nextVitals,
+  ...nextTs,
   {
-    // مسیرهای غیرکد — داخل چک lint نمی‌آیند
     ignores: [
-      'node_modules/**',
-      '.next/**',
-      'out/**',
-      'build/**',
-      'next-env.d.ts',
       'backups/**',
       'backups-server/**',
       'dump/**',
