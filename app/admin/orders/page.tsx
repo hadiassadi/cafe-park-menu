@@ -124,7 +124,7 @@ export default async function OrdersPage() {
 
   // 🎯 پچ ۵۱: نقشهٔ اپراتورها (نام + کد) — برای نشانِ ثبت‌کننده روی سفارش‌ها
   // 🎯 پچ ۵۲: نام نمایشی اپراتور مقدم بر ایمیل است
-  let operatorsMap: Record<string, { name: string; code?: string | null }> = {}
+  const operatorsMap: Record<string, { name: string; code?: string | null }> = {}
   try {
     const [usersRes, profilesRes] = await Promise.all([
       db.auth.admin.listUsers({ perPage: 500 }),

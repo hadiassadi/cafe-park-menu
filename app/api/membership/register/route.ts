@@ -159,7 +159,7 @@ export async function POST(req: Request) {
       const currentTags = existingCust?.tags || []
       const orgTag = `عضو ${orgName}`
 
-      let newTags = [...currentTags]
+      const newTags = [...currentTags]
       if (!newTags.includes('عضو باشگاه سازمانی')) newTags.push('عضو باشگاه سازمانی')
       if (!newTags.includes(orgTag)) newTags.push(orgTag)
 

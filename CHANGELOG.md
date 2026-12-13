@@ -4,7 +4,8 @@
 
 ## نسل ۸۰ — کیفیت کد و ابزار
 
-- **۸۰** — بستن هر ۱۲ خطای lint باقی‌مانده (immutability×3، refs×3، purity×1، prefer-const×4، html-link×1) — lint بدون خطا
+- **۸۰** — بستن ۷ خطای lint (immutability×3، refs×3، purity×1)؛ ۵ خطای دیگر در ۸۰ب
+- **۸۰ب** — تکمیل پنج خطای باقی‌ماندهٔ ۸۰ (prefer-const×4، html-link×1) + bump نسخهٔ whoami به ۷۷
 - **۷۹** — baseline لینت: دو قاعدهٔ بدهی قدیمی به هشدار (no-explicit-any، set-state-in-effect)
 - **۷۸** — کانفیگ ESLint بومی برای eslint-config-next@16 (حذف FlatCompat) + پاک‌سازی کش npm
 

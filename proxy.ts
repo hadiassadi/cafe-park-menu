@@ -13,7 +13,7 @@ import { OP_ROLES, OpRole } from './lib/admin/role-matrix'
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
-  let response = NextResponse.next()
+  const response = NextResponse.next()
 
   // ─── ۱. ست کردن کوکی دستگاه برای همه کاربران (حتی بدون سفارش) ───
   const deviceToken = request.cookies.get('cafe_device_token')?.value

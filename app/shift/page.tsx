@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { requireAdminUser } from '@/lib/admin/require-admin'
 import { peekStaffShiftCookie } from '@/lib/admin/shift-auth'
@@ -43,7 +44,7 @@ export default async function ShiftPage() {
       <div style={{ width: '100%', maxWidth: 430 }}>
         {authorized ? <ShiftCard /> : <StaffOtpForm />}
       </div>
-      <a
+      <Link
         href="/"
         style={{
           marginTop: 20,
@@ -53,7 +54,7 @@ export default async function ShiftPage() {
         }}
       >
         🌐 مشاهده منو
-      </a>
+      </Link>
     </main>
   )
 }

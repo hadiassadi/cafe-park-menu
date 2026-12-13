@@ -71,6 +71,9 @@ export function useOrderNotifications(enabled: boolean = true) {
     if (!enabled) return
 
     let cancelled = false
+    // 🎯 پچ ۸۰ب: interval پایین‌تر از همین اسکوپ یک‌بار مقدار می‌گیرد؛ const نمی‌شود
+    // چون تعریفِ بدون مقدار اولیه است و جابه‌جایی‌اش، دسترسیِ stopPolling را «قبل از تعریف» می‌کند
+    // eslint-disable-next-line prefer-const
     let interval: ReturnType<typeof setInterval> | undefined
 
     function stopPolling() {
