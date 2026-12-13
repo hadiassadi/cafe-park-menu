@@ -1446,6 +1446,8 @@ export default function OrdersManager({
                   selectedOrder.cancelled_by === 'admin' &&
                   !selectedOrder.deleted_at &&
                   selectedOrder.cancelled_at &&
+                  /* 🎯 پچ ۸۰: مهلت ۳۰ دقیقه‌ای در هر رندر بازمحاسبه می‌شود — عمداً؛ معاف‌سازی قاعدهٔ purity */
+                  // eslint-disable-next-line react-hooks/purity
                   Date.now() - new Date(selectedOrder.cancelled_at).getTime() <
                     30 * 60 * 1000 && (
                     <button

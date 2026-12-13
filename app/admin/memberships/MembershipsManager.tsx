@@ -69,12 +69,6 @@ export default function MembershipsManager({ initialOrgs }: { initialOrgs: Organ
   const [generalMembers, setGeneralMembers] = useState<GeneralMember[]>([])
   const [generalLoading, setGeneralLoading] = useState(true)
 
-  useEffect(() => {
-    fetchRequests()
-    fetchRules()
-    fetchGeneralMembers()
-  }, [])
-
   const fetchRequests = () => {
     fetch('/api/admin/memberships/requests')
       .then(res => res.json())
@@ -100,6 +94,13 @@ export default function MembershipsManager({ initialOrgs }: { initialOrgs: Organ
       .catch(() => {})
       .finally(() => setGeneralLoading(false))
   }
+
+  // 🎯 پچ ۸۰: تعریف‌ها پیش از effect — رفع react-hooks/immutability؛ رفتار همان قبلی است (لود در mount)
+  useEffect(() => {
+    fetchRequests()
+    fetchRules()
+    fetchGeneralMembers()
+  }, [])
 
   const handleSaveRules = async () => {
     setRulesLoading(true); setRulesMsg(null)

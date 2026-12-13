@@ -1093,9 +1093,12 @@ export default function NewOrderClient({
   const listPageRef = useRef(listPage)
   const listFromRef = useRef(listFrom)
   const listToRef = useRef(listTo)
-  listPageRef.current = listPage
-  listFromRef.current = listFrom
-  listToRef.current = listTo
+  // 🎯 پچ ۸۰: آینه‌سازی state→ref داخل effect (نه حین رندر) — رفع react-hooks/refs؛ رفتار همان قبلی
+  useEffect(() => {
+    listPageRef.current = listPage
+    listFromRef.current = listFrom
+    listToRef.current = listTo
+  }, [listPage, listFrom, listTo])
   async function loadOrders(opts?: { page?: number; from?: string; to?: string }) {
     setOrdersLoading(true)
     setOrdersErr('')
